@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivina la Herramienta de Excel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1f14 0%, #0c291c 100%);
+            color: #e0f7e9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        /* Efectos de luz de fondo */
+        .light-effect {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(33, 150, 83, 0.2) 0%, rgba(33, 150, 83, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .light-1 {
+            top: 10%;
+            left: 10%;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        
+        .light-2 {
+            bottom: 15%;
+            right: 10%;
+            animation: float 25s infinite alternate-reverse ease-in-out;
+        }
+        
+        .light-3 {
+            top: 50%;
+            left: 80%;
+            animation: float 30s infinite alternate ease-in-out;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        
+        /* Efecto de luces parpadeantes */
+        .twinkle {
+            position: fixed;
+            background-color: #4cffa9;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 0;
+        }
+        
+        .twinkle-1 {
+            width: 6px;
+            height: 6px;
+            top: 20%;
+            left: 15%;
+            animation: twinkle 4s infinite;
+        }
+        
+        .twinkle-2 {
+            width: 8px;
+            height: 8px;
+            top: 60%;
+            left: 85%;
+            animation: twinkle 5s infinite 1s;
+        }
+        
+        .twinkle-3 {
+            width: 5px;
+            height: 5px;
+            top: 80%;
+            left: 10%;
+            animation: twinkle 6s infinite 2s;
+        }
+        
+        .twinkle-4 {
+            width: 7px;
+            height: 7px;
+            top: 30%;
+            left: 90%;
+            animation: twinkle 4.5s infinite 0.5s;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background-color: rgba(18, 40, 30, 0.85);
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(33, 230, 130, 0.3),
+                        0 10px 40px rgba(0, 0, 0, 0.5),
+                        inset 0 0 20px rgba(33, 230, 130, 0.1);
+            overflow: hidden;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(76, 255, 169, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Header con efecto fosforescente */
+        .excel-header {
+            background: linear-gradient(135deg, #1a4731 0%, #217346 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(76, 255, 169, 0.3);
+            box-shadow: 0 0 20px rgba(33, 230, 130, 0.2);
+        }
+        
+        .excel-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 255, 169, 0.2), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .excel-header h1 {
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 10px rgba(76, 255, 169, 0.7);
+            letter-spacing: 1px;
+        }
+        
+        .excel-header h1 i {
+            font-size: 30px;
+            filter: drop-shadow(0 0 5px rgba(76, 255, 169, 0.9));
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        .score-container {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border: 1px solid rgba(76, 255, 169, 0.4);
+            box-shadow: 0 0 15px rgba(76, 255, 169, 0.3);
+            text-shadow: 0 0 5px rgba(76, 255, 169, 0.7);
+        }
+        
+        /* Área de juego */
+        .game-area {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .progress-container {
+            width: 100%;
+            margin-bottom: 25px;
+            background-color: rgba(40, 60, 50, 0.5);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(76, 255, 169, 0.2);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1a8c5a, #4cffa9);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(76, 255, 169, 0.7);
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 18px;
+            color: #b0ffd3;
+            text-shadow: 0 0 5px rgba(76, 255, 169, 0.5);
+        }
+        
+        /* Adivinanza actual */
+        .guess-container {
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: rgba(30, 50, 40, 0.7);
+            border: 1px solid rgba(76, 255, 169, 0.3);
+            box-shadow: 0 0 20px rgba(33, 230, 130, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .guess-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1a8c5a, #4cffa9);
+            box-shadow: 0 0 10px rgba(76, 255, 169, 0.7);
+        }
+        
+        .guess-counter {
+            font-size: 18px;
+            color: #4cffa9;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(76, 255, 169, 0.7);
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .guess-text {
+            font-size: 22px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            color: #e0f7e9;
+            text-align: center;
+            padding: 0 10px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .input-container input {
+            padding: 16px 20px;
+            border: 2px solid rgba(76, 255, 169, 0.4);
+            border-radius: 10px;
+            font-size: 18px;
+            background-color: rgba(20, 35, 28, 0.8);
+            color: #e0f7e9;
+            transition: all 0.3s;
+            outline: none;
+            box-shadow: 0 0 15px rgba(33, 230, 130, 0.1);
+            text-align: center;
+        }
+        
+        .input-container input:focus {
+            border-color: #4cffa9;
+            box-shadow: 0 0 20px rgba(76, 255, 169, 0.5);
+            background-color: rgba(25, 45, 35, 0.9);
+        }
+        
+        .input-container input::placeholder {
+            color: #8bbf9f;
+            font-style: italic;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .guess-btn {
+            background: linear-gradient(135deg, #1a8c5a 0%, #217346 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .guess-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .guess-btn:hover::before {
+            left: 100%;
+        }
+        
+        .guess-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 20px rgba(76, 255, 169, 0.5);
+        }
+        
+        .guess-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .feedback {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s;
+            border-left: 5px solid;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback.correct {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #a5d6a7;
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+            display: block;
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #ffabab;
+            border-color: #f44336;
+            box-shadow: 0 0 15px rgba(244, 67, 54, 0.3);
+            display: block;
+        }
+        
+        /* Resultado */
+        .result-container {
+            padding: 40px;
+            text-align: center;
+            display: none;
+        }
+        
+        .result-icon {
+            font-size: 80px;
+            color: #4cffa9;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(76, 255, 169, 0.7));
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .result-container h2 {
+            color: #4cffa9;
+            margin-bottom: 20px;
+            font-size: 36px;
+            text-shadow: 0 0 10px rgba(76, 255, 169, 0.7);
+        }
+        
+        .result-container p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #e0f7e9;
+        }
+        
+        .celebration {
+            font-size: 40px;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin-top: 10px;
+            }
+            
+            .excel-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .excel-header h1 {
+                font-size: 22px;
+            }
+            
+            .guess-text {
+                font-size: 19px;
+                min-height: 150px;
+            }
+            
+            .guess-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efectos de luces de fondo -->
+    <div class="light-effect light-1"></div>
+    <div class="light-effect light-2"></div>
+    <div class="light-effect light-3"></div>
+    
+    <!-- Luces parpadeantes -->
+    <div class="twinkle twinkle-1"></div>
+    <div class="twinkle twinkle-2"></div>
+    <div class="twinkle twinkle-3"></div>
+    <div class="twinkle twinkle-4"></div>
+    
+    <div class="container">
+        <div class="excel-header">
+            <h1><i class="fas fa-file-excel"></i> ADIVINA LA HERRAMIENTA DE EXCEL</h1>
+            <div class="score-container">Puntuación: <span id="score">0</span>/6</div>
+        </div>
+        
+        <div class="game-area" id="gameArea">
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="progress-text" id="progressText">Adivinanza 1 de 6</div>
+            
+            <div class="guess-container" id="guessContainer">
+                <div class="guess-counter" id="guessCounter">ADIVINA LA HERRAMIENTA DE EXCEL</div>
+                <div class="guess-text" id="guessText">Cargando adivinanza...</div>
+                
+                <div class="input-container">
+                    <input type="text" id="answerInput" placeholder="Escribe la herramienta de Excel...">
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="guess-btn" id="guessBtn">
+                        <i class="fas fa-check-circle"></i> VERIFICAR RESPUESTA
+                    </button>
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <div class="result-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="celebration">
+                <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+            </div>
+            <h2 id="resultTitle">¡FELICIDADES!</h2>
+            <p id="resultMessage">Has completado todas las adivinanzas de Excel.</p>
+            <button class="guess-btn" id="playAgainBtn">
+                <i class="fas fa-redo"></i> JUGAR DE NUEVO
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos del juego
+        const guessText = document.getElementById('guessText');
+        const answerInput = document.getElementById('answerInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const feedback = document.getElementById('feedback');
+        const scoreElement = document.getElementById('score');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const guessCounter = document.getElementById('guessCounter');
+        const gameArea = document.getElementById('gameArea');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultMessage = document.getElementById('resultMessage');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        
+        // Función para normalizar texto (quitar tildes, convertir a minúsculas)
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize("NFD") // Separar letras de tildes
+                .replace(/[\u0300-\u036f]/g, "") // Quitar tildes
+                .replace(/[^a-z0-9]/g, "") // Quitar caracteres no alfanuméricos
+                .trim();
+        }
+        
+        // Función para verificar si la respuesta es correcta (con validación flexible)
+        function isAnswerCorrect(userAnswer, correctAnswer) {
+            const normalizedUser = normalizeText(userAnswer);
+            const normalizedCorrect = normalizeText(correctAnswer);
+            
+            // Respuestas aceptables para cada herramienta
+            const acceptedAnswers = {
+                "tablas": ["tabla", "tablas", "tabladinamica", "tablasdinamicas"],
+                "graficos": ["grafico", "graficos", "grafica", "graficas", "chart", "charts"],
+                "=sumar()": ["sumar", "suma", "funcionsumar", "funcionsuma", "formulasumar", "formulasuma"],
+                "=producto()": ["producto", "funcionproducto", "formulaproducto", "multiplicar"],
+                "filas": ["fila", "filas", "row", "rows"],
+                "columnas": ["columna", "columnas", "column", "columns"]
+            };
+            
+            // Verificar si la respuesta normalizada coincide directamente
+            if (normalizedUser === normalizedCorrect) {
+                return true;
+            }
+            
+            // Verificar si la respuesta está en las respuestas aceptables
+            const accepted = acceptedAnswers[correctAnswer] || [];
+            if (accepted.includes(normalizedUser)) {
+                return true;
+            }
+            
+            // Verificar variaciones comunes
+            if (correctAnswer === "=sumar()") {
+                if (normalizedUser.includes("sumar") || normalizedUser.includes("suma")) {
+                    return true;
+                }
+            }
+            
+            if (correctAnswer === "=producto()") {
+                if (normalizedUser.includes("product") || normalizedUser.includes("multiplic")) {
+                    return true;
+                }
+            }
+            
+            if (correctAnswer === "graficos") {
+                if (normalizedUser.includes("grafic") || normalizedUser.includes("chart")) {
+                    return true;
+                }
+            }
+            
+            if (correctAnswer === "tablas") {
+                if (normalizedUser.includes("tabla")) {
+                    return true;
+                }
+            }
+            
+            if (correctAnswer === "filas") {
+                if (normalizedUser.includes("fila") || normalizedUser.includes("row")) {
+                    return true;
+                }
+            }
+            
+            if (correctAnswer === "columnas") {
+                if (normalizedUser.includes("column") || normalizedUser.includes("columna")) {
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+        
+        // Datos del juego: adivinanzas y respuestas
+        const excelGuesses = [
+            {
+                id: 1,
+                text: "Soy una estructura que organiza datos en un formato rectangular, con filas y columnas. Permite filtrar, ordenar y analizar información de manera eficiente.",
+                answer: "tablas"
+            },
+            {
+                id: 2,
+                text: "Represento visualmente los datos para hacerlos más comprensibles. Puedo ser de barras, líneas, pastel o muchos otros tipos. Ayudo a identificar tendencias y patrones.",
+                answer: "gráficos"
+            },
+            {
+                id: 3,
+                text: "Soy una función muy utilizada que suma todos los números en un rango de celdas. Mi sintaxis comienza con el signo igual.",
+                answer: "=sumar()"
+            },
+            {
+                id: 4,
+                text: "Multiplico todos los números dados como argumentos y devuelvo el producto. Soy una función matemática básica en Excel.",
+                answer: "=producto()"
+            },
+            {
+                id: 5,
+                text: "Soy la disposición horizontal de celdas en una hoja de cálculo. Me identifican por números (1, 2, 3...).",
+                answer: "filas"
+            },
+            {
+                id: 6,
+                text: "Soy la disposición vertical de celdas en una hoja de cálculo. Me identifican por letras (A, B, C...).",
+                answer: "columnas"
+            }
+        ];
+        
+        // Estado del juego
+        let gameState = {
+            currentGuessIndex: 0,
+            score: 0,
+            isGameCompleted: false
+        };
+        
+        // Inicializar el juego
+        function initGame() {
+            gameState = {
+                currentGuessIndex: 0,
+                score: 0,
+                isGameCompleted: false
+            };
+            
+            updateScore();
+            updateProgress();
+            loadCurrentGuess();
+            gameArea.style.display = 'block';
+            resultContainer.style.display = 'none';
+            answerInput.focus();
+        }
+        
+        // Cargar la adivinanza actual
+        function loadCurrentGuess() {
+            const currentGuess = excelGuesses[gameState.currentGuessIndex];
+            
+            guessText.textContent = currentGuess.text;
+            guessCounter.textContent = `ADIVINANZA ${currentGuess.id} DE EXCEL`;
+            answerInput.value = '';
+            feedback.className = 'feedback';
+            feedback.style.display = 'none';
+            answerInput.focus();
+        }
+        
+        // Verificar respuesta
+        function checkAnswer() {
+            const userAnswer = answerInput.value.trim();
+            
+            if (!userAnswer) {
+                feedback.textContent = "Por favor, escribe una respuesta.";
+                feedback.className = "feedback incorrect";
+                feedback.style.display = 'block';
+                return;
+            }
+            
+            const currentGuess = excelGuesses[gameState.currentGuessIndex];
+            const correctAnswer = currentGuess.answer;
+            
+            // Verificar si la respuesta es correcta (con validación flexible)
+            const isCorrect = isAnswerCorrect(userAnswer, correctAnswer);
+            
+            if (isCorrect) {
+                // Respuesta correcta
+                feedback.textContent = `¡Correcto! La respuesta es "${correctAnswer}".`;
+                feedback.className = "feedback correct";
+                feedback.style.display = 'block';
+                
+                // Incrementar puntaje
+                gameState.score++;
+                updateScore();
+                
+                // Avanzar a la siguiente adivinanza después de un breve retraso
+                setTimeout(() => {
+                    gameState.currentGuessIndex++;
+                    
+                    if (gameState.currentGuessIndex < excelGuesses.length) {
+                        updateProgress();
+                        loadCurrentGuess();
+                    } else {
+                        // Juego completado
+                        completeGame();
+                    }
+                }, 1500);
+            } else {
+                // Respuesta incorrecta
+                feedback.textContent = "Respuesta incorrecta. Intenta de nuevo.";
+                feedback.className = "feedback incorrect";
+                feedback.style.display = 'block';
+                
+                // Limpiar el campo de entrada después de un breve retraso
+                setTimeout(() => {
+                    answerInput.value = '';
+                    answerInput.focus();
+                }, 1000);
+            }
+        }
+        
+        // Completar el juego
+        function completeGame() {
+            gameState.isGameCompleted = true;
+            gameArea.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            // Personalizar mensaje según puntaje
+            if (gameState.score === excelGuesses.length) {
+                resultTitle.textContent = "¡EXCELENTE TRABAJO!";
+                resultMessage.textContent = `Has acertado todas las ${excelGuesses.length} adivinanzas. ¡Eres un experto en Excel!`;
+            } else if (gameState.score >= excelGuesses.length / 2) {
+                resultTitle.textContent = "¡BUEN TRABAJO!";
+                resultMessage.textContent = `Has acertado ${gameState.score} de ${excelGuesses.length} adivinanzas. Tienes un buen conocimiento de Excel.`;
+            } else {
+                resultTitle.textContent = "¡A SEGUIR PRACTICANDO!";
+                resultMessage.textContent = `Has acertado ${gameState.score} de ${excelGuesses.length} adivinanzas. Con un poco más de práctica dominarás Excel.`;
+            }
+        }
+        
+        // Actualizar puntaje
+        function updateScore() {
+            scoreElement.textContent = gameState.score;
+        }
+        
+        // Actualizar barra de progreso
+        function updateProgress() {
+            const progress = ((gameState.currentGuessIndex + 1) / excelGuesses.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `Adivinanza ${gameState.currentGuessIndex + 1} de ${excelGuesses.length}`;
+        }
+        
+        // Event Listeners
+        guessBtn.addEventListener('click', checkAnswer);
+        
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+        
+        playAgainBtn.addEventListener('click', initGame);
+        
+        // Inicializar el juego al cargar la página
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
